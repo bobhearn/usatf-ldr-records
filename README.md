@@ -1,8 +1,8 @@
 # American long-distance records
 
-Record progressions for USA Track & Field's American long-distance running records, road and track, open and by masters age group: 5 km, 8 km, 10 km, 12 km, 15 km, 10 miles, 20 km, half marathon, 25 km, 30 km, 20 miles (track), marathon, 1 hour and 2 hours (track), and the ultras: 50 km, 50 miles, 100 km, 100 miles, 200 km, 1,000 miles, 12 hours, 24 hours, 48 hours, and 6 days. Race walks and relays are not included.
+Record progressions for USA Track & Field's American long-distance running records, road and track, open and by masters age group: 5 km, 8 km, 10 km, 12 km, 15 km, 10 miles, 20 km, half marathon, 25 km, 30 km, 20 miles (track), marathon, 1 hour and 2 hours (track), and the ultras: 50 km, 50 miles, 100 km, 100 miles, 200 km, 1,000 miles, 12 hours, 24 hours, 48 hours, and 6 days. Race walks and relays are not included, nor are the track 5,000 m and 10,000 m, which USATF keeps as track and field records rather than in its long-distance running lists.
 
-Site: https://bobhearn.github.io/usatf-ultra-records/
+Site: https://bobhearn.github.io/usatf-ldr-records/
 
 ## Overall records
 
