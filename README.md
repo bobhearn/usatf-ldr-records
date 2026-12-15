@@ -1,12 +1,12 @@
-# American ultra records
+# American long-distance records
 
-Record progressions for USA Track & Field's American ultrarunning records, road and track, open and by masters age group: 50 km, 50 miles, 100 km, 100 miles, 200 km, 1,000 miles, 12 hours, 24 hours, 48 hours, and 6 days. Race walks are not included.
+Record progressions for USA Track & Field's American long-distance running records, road and track, open and by masters age group: 5 km, 8 km, 10 km, 12 km, 15 km, 10 miles, 20 km, half marathon, 25 km, 30 km, 20 miles (track), marathon, 1 hour and 2 hours (track), and the ultras: 50 km, 50 miles, 100 km, 100 miles, 200 km, 1,000 miles, 12 hours, 24 hours, 48 hours, and 6 days. Race walks and relays are not included.
 
 Site: https://bobhearn.github.io/usatf-ultra-records/
 
 ## Overall records
 
-USATF ratifies road and track records separately and keeps no overall record. The site also shows an **overall** view: a mark is an overall record when it beat the best ratified record then standing on either surface. This is our own derived view, not an official USATF category. Track lists call the metric distances 50,000 m, 100,000 m, and 200,000 m; they are paired with road's 50 km, 100 km, and 200 km.
+USATF ratifies road and track records separately and keeps no overall record. The site also shows an **overall** view: a mark is an overall record when it beat the best ratified record then standing on either surface. This is our own derived view, not an official USATF category. Track lists call the metric distances 15,000 m, 20,000 m, and so on; they are paired with road's 15 km, 20 km, and so on. The marathon, half marathon, and the 5 to 12 km distances are road events only; 20 miles and the 1- and 2-hour runs are track events only.
 
 ## Data
 
@@ -14,7 +14,9 @@ USATF ratifies road and track records separately and keeps no overall record. Th
 
 - every copy of USATF's record pages archived on the Wayback Machine: the 2002–2004 lists (`roadLDR/american.shtml`, `trackLDR/americanMasters.shtml`, and so on), the masters pages by event (`byEvent.asp`, 2007–2019), and the open lists (`view.asp`, 2007–2019);
 - USATF records keeper Andy Carr's records files of December 2020 and December 2021 (`sources` = `andy-2020`, `andy-2021`), which list each group's records including ones since beaten; they filled the August 2019 to December 2021 gap and a few older records the archived lists missed;
-- USATF's current list at usatfldrrecords.org (December 2026).
+- USATF's current lists: for the ultras, usatfldrrecords.org (December 2026); for 5 km to the marathon and the 1- and 2-hour runs, USATF's records database at usatf.org/record-views/records (`usatf-db`, 14 December 2026).
+
+The ultra rows were assembled and checked by hand. The rows for the shorter events are built by `scripts/ldr.py` from the raw sources in `data/raw/` (the Wayback copies and the records database export) and Andy Carr's files: each source is one listing of USATF's records on its date, and a mark's status follows from which listings show it. A women-only record is kept only if it was the best mark of its day.
 
 Columns: `surface`, `event` (as USATF names it), `sex`, `group` (`open` or a masters age group), `mark` (time, or meters for timed events), `value` (seconds or meters), `athlete`, `age`, `place`, `date`, `status`, `first_listed` and `last_listed` (dates of the first and last archived list showing it), `n_snapshots`, `sources`, `pending_seen` (shown as pending in some list), `women_only`, `variants` (other spellings of the mark, date, or name in USATF's lists), and `note`.
 
@@ -30,10 +32,10 @@ Statuses:
 
 Known gaps: records set and broken between two archived copies, or between December 2021 (Andy Carr's latest file so far) and December 2026, are missing. Records from before 2002 appear only if they were still standing in 2002 or are in Andy's file. Andy is sending his files for 2022 to 2025, which should close the remaining gap.
 
-DUV runner and race ids are in `data/duv.json`, matched by name, race date, and mark (234 of 255 athletes, 732 marks; a mark set as a split links to its parent race).
+DUV runner and race ids (ultras only) are in `data/duv.json`, matched by name, race date, and mark (234 of 255 athletes, 732 marks; a mark set as a split links to its parent race).
 
 Spelling variants of athletes' names are merged in `scripts/build.py` (`ALIAS`).
 
 ## Building
 
-`python scripts/build.py` writes `site/index.html` from `src/page.html` and the data. GitHub Actions builds and publishes it on every push to `main`.
+`python scripts/ldr.py --andy DIR` rebuilds the rows for the shorter events (DIR holds Andy Carr's files, converted to JSON; they are not in the repository). `python scripts/build.py` writes `site/index.html` from `src/page.html` and the data. GitHub Actions builds and publishes it on every push to `main`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>American Ultra Records</title>
+<title>American Long-Distance Records</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
    PICTURE step charts of the road and track records over the decades
    COLOUR white ground, charcoal #17181c, red #c43a24, blue #1f5f9e, road #1d7b73, track #c77712
    TYPE Barlow Condensed + Montserrat
-   LAYOUT bar with events, surface switch and search; title, chart, then tables; one column, 1240px max */
+   LAYOUT bar with title, surface switch and search, then the events in two rows (to the marathon; ultras); title, chart, then tables; one column, 1240px max */
 :root{color-scheme:light;--bg:#fff;--ink:#17181c;--mute:#5d636b;--rule:#e3e1dd;--head:#ebeae7;--stripe:#f6f5f3;--W:#c43a24;--M:#1f5f9e;--road:#1d7b73;--track:#c77712;--ovbg:#fff4d6;--hov:#ffe7a3;--bar:#17181c;--acc:#c43a24}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1318;--ink:#e8ebef;--mute:#9aa3ad;--rule:#27303a;--head:#1b232c;--stripe:#141b22;--W:#ef7a66;--M:#7fb0e6;--road:#4fc1b6;--track:#f0a640;--ovbg:#2d2814;--hov:#4a3f17}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1318;--ink:#e8ebef;--mute:#9aa3ad;--rule:#27303a;--head:#1b232c;--stripe:#141b22;--W:#ef7a66;--M:#7fb0e6;--road:#4fc1b6;--track:#f0a640;--ovbg:#2d2814;--hov:#4a3f17}
@@ -24,7 +24,7 @@ h1,h2,.brand,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-
 .top{background:var(--bar);color:#fff;border-bottom:4px solid var(--acc)}
 .top .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-height:58px}
 .brand{font-size:24px;font-weight:700;text-decoration:none;color:#fff}
-.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav{order:9;flex:1 0 100%;display:flex;flex-direction:column;gap:2px;margin:-6px 0 8px}.top nav div{display:flex;gap:2px;flex-wrap:wrap}.top nav div+div{border-top:1px solid rgb(255 255 255/.14);padding-top:2px}
 .top nav a{color:#fff;text-decoration:none;font:600 15px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:9px 9px;border-radius:4px;white-space:nowrap}
 .top nav a:hover,.top nav a.on{background:rgb(255 255 255/.14)}
 .surf{display:flex;border:1px solid rgb(255 255 255/.35);border-radius:5px;overflow:hidden}.surf button{font:600 13px/1 Montserrat,sans-serif;color:#fff;background:none;border:0;padding:8px 10px;cursor:pointer}.surf button+button{border-left:1px solid rgb(255 255 255/.35)}.surf button.on{background:#fff;color:var(--bar)}
@@ -103,25 +103,25 @@ sup a{color:var(--c);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#">American ultra records</a><nav id="nav"></nav><div class="surf" id="surf" role="group" aria-label="Surface"></div>
+<header class="top"><div class="wrap"><a class="brand" href="#">American long-distance records</a><nav id="nav"></nav><div class="surf" id="surf" role="group" aria-label="Surface"></div>
 <div class="search"><label for="q" class="sr">Find an athlete</label><input id="q" type="search" placeholder="Find an athlete" autocomplete="off"><ul id="hits" hidden></ul></div></div></header>
 <main class="wrap" id="app"><p>Loading…</p></main>
 <footer class="wrap about" id="about">
 <h2>About these records</h2>
 <p>USA Track &amp; Field ratifies American records separately for road and for track, and keeps no overall record. Each page here shows both, plus an <b>overall</b> view: a mark counts as an overall record when it beat the best ratified record then standing on either surface. Overall records are our own derived view, not an official USATF category.</p>
 <p>Marks marked <i>historical</i> are from before USATF's archived lists begin (2002) and come from other sources, named in their notes; they may not have been ratified.</p>
-<p>The records come from every copy of USATF's long-distance record lists archived on the Wayback Machine (October 2002 to August 2019, from usatf.org/statistics/records), from USATF records keeper Andy Carr's records files of December 2020 and 2021, which also list earlier records that had since been beaten, and from USATF's current list (usatfldrrecords.org). A mark appears in a progression if USATF ever listed it as a record. Records set and broken between two archived copies, or between December 2021 and now, may be missing. Pending claims that USATF later dropped without their being beaten are left out; marks USATF removed from its lists are shown as removed. Age groups are USATF's, by age on the day of the race. Distances in miles are converted from kilometers.</p>
-<p>Athlete and race links go to the DUV ultramarathon statistics database, matched by name, date, and mark.</p>
-<p>Sources: <a href="https://www.usatfldrrecords.org/">USATF LDR records</a> · <a href="https://web.archive.org/web/2019*/usatf.org/statistics/records/*">Wayback Machine</a> · <a href="https://statistik.d-u-v.org/">DUV statistics</a>. <span id="upd"></span></p>
+<p>The records come from every copy of USATF's long-distance record lists archived on the Wayback Machine (October 2002 to November 2019, from usatf.org/statistics/records), from USATF records keeper Andy Carr's records files of December 2020 and 2021, which also list earlier records that had since been beaten, and from USATF's current lists: the ultra records at usatfldrrecords.org and, for 5 km to the marathon and the 1- and 2-hour runs, USATF's records database (December 2026). A mark appears in a progression if USATF ever listed it as a record. Records set and broken between two archived copies, or between December 2021 and now, may be missing. Pending claims that USATF later dropped without their being beaten are left out; marks USATF removed from its lists are shown as removed. USATF also keeps separate women-only records; one appears here only if it was the best mark of its day. Age groups are USATF's, by age on the day of the race. Distances in miles are converted from kilometers.</p>
+<p>In the ultra events, athlete and race links go to the DUV ultramarathon statistics database, matched by name, date, and mark.</p>
+<p>Sources: <a href="https://www.usatfldrrecords.org/">USATF LDR records</a> · <a href="https://www.usatf.org/record-views/records">USATF records database</a> · <a href="https://web.archive.org/web/2019*/usatf.org/statistics/records/*">Wayback Machine</a> · <a href="https://statistik.d-u-v.org/">DUV statistics</a>. <span id="upd"></span></p>
 </footer>
 <script>
 {
 const D = /*DATA*/null;
 const M = D.marks, A = D.ath, app = document.getElementById('app');
 const SEX = {W: 'Women', M: 'Men'};
-const EV = {'50km': '50 km', '50mi': '50 miles', '100km': '100 km', '100mi': '100 miles', '200km': '200 km', '1000mi': '1,000 miles', '12hr': '12 hours', '24hr': '24 hours', '48hr': '48 hours', '144hr': '6 days (144 hours)'};
-const ADJ = {'50km': '50 km', '50mi': '50-mile', '100km': '100 km', '100mi': '100-mile', '200km': '200 km', '1000mi': '1,000-mile', '12hr': '12-hour', '24hr': '24-hour', '48hr': '48-hour', '144hr': '6-day'};
-const SHORT = {'50km': '50K', '50mi': '50 mi', '100km': '100K', '100mi': '100 mi', '200km': '200K', '1000mi': '1000 mi', '12hr': '12 h', '24hr': '24 h', '48hr': '48 h', '144hr': '6 days'};
+const EV = {'5km': '5 km', '8km': '8 km', '10km': '10 km', '12km': '12 km', '15km': '15 km', '10mi': '10 miles', '20km': '20 km', 'half': 'Half marathon', '25km': '25 km', '30km': '30 km', '20mi': '20 miles', 'marathon': 'Marathon', '1hr': '1 hour', '2hr': '2 hours', '50km': '50 km', '50mi': '50 miles', '100km': '100 km', '100mi': '100 miles', '200km': '200 km', '1000mi': '1,000 miles', '12hr': '12 hours', '24hr': '24 hours', '48hr': '48 hours', '144hr': '6 days (144 hours)'};
+const ADJ = {'5km': '5 km', '8km': '8 km', '10km': '10 km', '12km': '12 km', '15km': '15 km', '10mi': '10-mile', '20km': '20 km', 'half': 'half-marathon', '25km': '25 km', '30km': '30 km', '20mi': '20-mile', 'marathon': 'marathon', '1hr': '1-hour', '2hr': '2-hour', '50km': '50 km', '50mi': '50-mile', '100km': '100 km', '100mi': '100-mile', '200km': '200 km', '1000mi': '1,000-mile', '12hr': '12-hour', '24hr': '24-hour', '48hr': '48-hour', '144hr': '6-day'};
+const SHORT = {'5km': '5K', '8km': '8K', '10km': '10K', '12km': '12K', '15km': '15K', '10mi': '10 mi', '20km': '20K', 'half': 'Half', '25km': '25K', '30km': '30K', '20mi': '20 mi', 'marathon': 'Marathon', '1hr': '1 h', '2hr': '2 h', '50km': '50K', '50mi': '50 mi', '100km': '100K', '100mi': '100 mi', '200km': '200K', '1000mi': '1000 mi', '12hr': '12 h', '24hr': '24 h', '48hr': '48 h', '144hr': '6 days'};
 const timed = f => f.endsWith('hr');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -130,7 +130,7 @@ const yr = d => +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12 + (+d.slice(8, 10) - 
 const km = m => (m.v / 1000).toFixed(3), mi = m => (m.v / 1609.344).toFixed(3);
 const markTxt = (m, f) => timed(f) ? `${km(m)} km` : esc(m.mark);
 const markSub = (m, f) => timed(f) ? `${mi(m)} mi` : '';
-const hms = s => { s = Math.round(s); const h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60; return `${h}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`; };
+const hms = s => { s = Math.round(s); const h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60; return h ? `${h}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${mm}:${String(ss).padStart(2, '0')}`; };
 const better = (f, a, b) => timed(f) ? a > b : a < b;
 const gName = g => g === 'open' ? 'Open' : g.replace('-', '–');
 const gLabel = (sex, g) => g === 'open' ? `${SEX[sex]}, open` : `${SEX[sex]} ${gName(g)}`;
@@ -153,6 +153,11 @@ const athSt = m => m.st !== 'current' ? STATUS[m.st] : SURF === 'all' && !stillO
 const surfTag = s => `<span class="tag ${s}">${s}</span>`;
 const STATUS = {current: 'current', superseded: 'superseded', removed: 'removed from list', pending: 'pending', anomaly: 'listed', historical: 'historical'};
 
+/* time axes: values in hours; steps from 10 seconds to 200 hours */
+const TSTEPS = [10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 18000, 36000, 72000, 180000, 360000, 720000].map(x => x / 3600);
+const tStep = r => TSTEPS.find(k => r / k <= 6) || 1000;
+const tLabel = (v, step, hi) => { if (step >= 1) return Math.round(v) + ' h'; const s = Math.round(v * 3600), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60, p = n => String(n).padStart(2, '0');
+  return hi < 1 ? `${m}:${p(ss)}` : step < 1 / 60 ? `${h}:${p(m)}:${p(ss)}` : `${h}:${p(m)}`; };
 /* step charts */
 let draws = [];
 const fig = id => `<div class="fig"><svg id="${id}" role="img" aria-label="Step chart of the record by year"></svg><div class="ctip" hidden></div></div>`;
@@ -164,11 +169,11 @@ function chart(id, f, series) {
     const val = m => T ? m.v / 1000 : m.v / 3600;
     const all = series.flatMap(x => x.ms.concat(x.pend || []));
     let x0 = Math.min(...all.map(m => yr(m.date))), y0 = Math.min(...all.map(val)), y1 = Math.max(...all.map(val));
-    x0 = Math.floor((x0 - 1) / 5) * 5; const span = Math.max(y1 - y0, T ? 10 : 1); y0 = Math.max(0, y0 - span * .1); y1 += span * .1;
+    x0 = Math.floor((x0 - 1) / 5) * 5; const span = Math.max(y1 - y0, T ? (y1 > 60 ? 10 : 1) : (y1 > 5 ? 1 : y1 * .05)); y0 = Math.max(0, y0 - span * .1); y1 += span * .1;
     const X = v => pl + (v - x0) / (now - x0) * (W - pl - pr), Y = v => pt + (1 - (v - y0) / (y1 - y0)) * (H - pt - pb);
     let g = '';
-    const rng = y1 - y0, step = [1, 2, 5, 10, 20, 50, 100, 200].find(k => rng / k <= 6) || 500;
-    for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${T ? v : v + ' h'}</text>`;
+    const rng = y1 - y0, step = T ? [1, 2, 5, 10, 20, 50, 100, 200].find(k => rng / k <= 6) || 500 : tStep(rng);
+    for (let i = Math.ceil(y0 / step - 1e-9); i * step <= y1; i++) { const v = i * step; g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${T ? v : tLabel(v, step, y1)}</text>`; }
     const ys = (now - x0) > 40 ? 10 : 5;
     for (let v = Math.ceil(x0 / ys) * ys; v <= now; v += ys) if (W > 420 || v % (ys * 2) === 0) g += `<text x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
     const seg = [];
@@ -222,10 +227,10 @@ function ageChart(o) {
     const X = k => pl + (o.cats.indexOf(k) + .5) * step;
     // better marks sit higher, whichever way the numbers run
     const Y = v => pt + (o.up ? 1 - (v - lo) / (hi - lo) : (v - lo) / (hi - lo)) * (H - pt - pb);
-    const nice = r => [.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(n => r / n <= 6) || 1000;
+    const nice = r => o.up ? [.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(n => r / n <= 6) || 1000 : tStep(r);
     const ys = nice(hi - lo);
     let g = '';
-    for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${o.unit(v)}</text>`;
+    for (let i = Math.ceil(lo / ys - 1e-9); i * ys <= hi; i++) { const v = i * ys; g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${o.unit(v, ys, hi)}</text>`; }
     o.cats.forEach(k => g += `<text x="${X(k)}" y="${H - 8}" text-anchor="middle">${esc(o.label(k, W < 560))}</text>`);
     const pts = [];
     for (const s of [o.other, o.sex]) {
@@ -278,15 +283,17 @@ function cell(m, f, isOv, pend) {
   return `<td class="cell${isOv ? ' ovc' : ''}"><span class="mk">${markTxt(m, f)}</span>${isOv ? ' <span class="tag ov">overall</span>' : ''}${timed(f) ? `<div class="sub">${mi(m)} mi</div>` : ''}<div>${ath(m.a)}${m.age ? ` <span class="mute">(${m.age})</span>` : ''}${noteRef(m)}</div><div class="sub">${day(m.date)} · ${place(m)}</div>${p}</td>`;
 }
 // one row of current records: a cell per surface shown, the better one marked overall when both are shown
-function recCells(f, ms) {
-  const cur = Object.fromEntries(SURFS().map(s => [s, currentSurf(ms, s)]));
+function recCells(f, ms, ss = SURFS()) {
+  const cur = Object.fromEntries(ss.map(s => [s, currentSurf(ms, s)]));
   let ov = '';
   if (SURF === 'all' && cur.road && cur.track) ov = better(f, cur.road.v, cur.track.v) ? 'road' : 'track';
-  return SURFS().map(s => cell(cur[s], f, s === ov, pendingSurf(ms, s))).join('');
+  return ss.map(s => cell(cur[s], f, s === ov, pendingSurf(ms, s))).join('');
 }
-const recHead = first => `<th>${first}</th>` + SURFS().map(s => `<th>${SNAME[s]} record</th>`).join('');
-const hasSurf = ms => SURFS().some(s => ms.some(m => m.surf === s));
-const ovNote = () => SURF === 'all' ? ' Where both surfaces have a record, the better one is marked <span class="tag ov">overall</span>.' : ` Showing ${SURF} records only.`;
+const recHead = (first, ss = SURFS()) => `<th>${first}</th>` + ss.map(s => `<th>${SNAME[s]} record</th>`).join('');
+const hasSurf = (ms, ss = SURFS()) => ss.some(s => ms.some(m => m.surf === s));
+// the surfaces shown for one event: an event USATF keeps on one surface only (the marathon, the hour) gets one column
+const surfsFor = f => { const ss = SURFS().filter(s => M.some(m => m.f === f && m.surf === s)); return ss.length ? ss : SURFS(); };
+const ovNote = f => f && SURF === 'all' && surfsFor(f).length === 1 ? ` USATF keeps this record on the ${surfsFor(f)[0]} only.` : SURF === 'all' ? ' Where both surfaces have a record, the better one is marked <span class="tag ov">overall</span>.' : ` Showing ${SURF} records only.`;
 
 /* one age group across all events */
 const agHref = (sex, g) => `#age-${sex}${g === 'open' ? 'open' : g.slice(0, 2)}`;
@@ -297,7 +304,7 @@ function ageGroup(sex, g) {
   if (!agGroups(sex).includes(g)) return notFound();
   noteList = [];
   const body = D.order.map(f => [f, list(f, sex, g)]).filter(([f, ms]) => hasSurf(ms)).map(([f, ms]) => `<tr><td class="cat"><a href="#${f}/${sex}/${g}" title="Record history">${esc(EV[f])}</a></td>${recCells(f, ms)}</tr>`).join('');
-  app.innerHTML = `<p class="crumb"><a href="#">American ultra records</a></p>
+  app.innerHTML = `<p class="crumb"><a href="#">American long-distance records</a></p>
   <div class="head" style="--c:var(--${sex})"><h1>${esc(gLabel(sex, g))}: all records</h1></div>
   ${ageNav(sex + g)}
   <p class="lede">The current record in every event for this age group.${ovNote()} Click an event for its full history.</p>
@@ -309,7 +316,7 @@ function landing() {
   noteList = [];
   const table = sex => wrap(sex, `${SEX[sex]}, open`, 'Current American records', recHead('Event'),
     D.order.map(f => [f, list(f, sex, 'open')]).filter(([f, ms]) => hasSurf(ms)).map(([f, ms]) => `<tr><td class="cat"><a href="#${f}" title="All ${esc(ADJ[f])} records">${esc(EV[f])}</a></td>${recCells(f, ms)}</tr>`).join(''));
-  app.innerHTML = `<h1>American ultra records</h1>
+  app.innerHTML = `<h1>American long-distance records</h1>
   <p class="lede">USA Track &amp; Field's road and track records, open and by masters age group, with every record's history. Choose an age group to see its records in every event, or an event (above, or in the tables below) to see all its age groups.${ovNote()}</p>
   ${ageNav('')}
   ${table('W')}${table('M')}${notesHtml()}`;
@@ -317,17 +324,18 @@ function landing() {
 
 function home(f) {
   noteList = [];
-  const table = sex => wrap(sex, `${EV[f]} · ${SEX[sex]}${groups(f, sex).some(g => g !== 'open') ? chartBtn(`#${f}/${sex}/ages`, `Chart of ${SEX[sex].toLowerCase()}'s ${ADJ[f]} records across age groups`) : ''}`, 'Current American records', recHead('Age group'),
-    groups(f, sex).map(g => [g, list(f, sex, g)]).filter(([g, ms]) => hasSurf(ms)).map(([g, ms]) => `<tr><td class="cat"><a href="#${f}/${sex}/${g}" title="Record history">${gName(g)}</a></td>${recCells(f, ms)}</tr>`).join(''));
+  const ss = surfsFor(f);
+  const table = sex => wrap(sex, `${EV[f]} · ${SEX[sex]}${groups(f, sex).some(g => g !== 'open') ? chartBtn(`#${f}/${sex}/ages`, `Chart of ${SEX[sex].toLowerCase()}'s ${ADJ[f]} records across age groups`) : ''}`, 'Current American records', recHead('Age group', ss),
+    groups(f, sex).map(g => [g, list(f, sex, g)]).filter(([g, ms]) => hasSurf(ms, ss)).map(([g, ms]) => `<tr><td class="cat"><a href="#${f}/${sex}/${g}" title="Record history">${gName(g)}</a></td>${recCells(f, ms, ss)}</tr>`).join(''));
   const openLine = sex => { const ms = list(f, sex, 'open'); return SURF === 'all' ? ms.filter(m => m.ov && m.st !== 'pending') : ms.filter(m => m.surf === SURF && m.sv && m.st !== 'pending'); };
   // pending open claims that would beat the line's latest record, drawn as hollow points
   const openPend = sex => { const line = openLine(sex), last = line[line.length - 1];
     return list(f, sex, 'open').filter(m => m.st === 'pending' && SURFS().includes(m.surf) && (!last || better(f, m.v, last.v))); };
   const anyPend = openPend('W').length + openPend('M').length > 0;
   const showFig = openLine('W').length + openLine('M').length > 2;
-  app.innerHTML = `<p class="crumb"><a href="#">American ultra records</a></p>
+  app.innerHTML = `<p class="crumb"><a href="#">American long-distance records</a></p>
   <h1>American ${esc(ADJ[f])} records</h1>
-  <p class="lede">Current records, open and by age group.${ovNote()} Click an age group for its full record history.</p>
+  <p class="lede">Current records, open and by age group.${ovNote(f)} Click an age group for its full record history.</p>
   ${showFig ? `${fig('c-home')}<div class="key"><span><i style="background:var(--W)"></i>Women's open record</span><span><i style="background:var(--M)"></i>Men's open record</span>${anyPend ? '<span><i class="pk"></i>Pending</span>' : ''}<span>${SURF === 'all' ? 'best on road or track' : SURF}, by year</span></div>` : ''}
   ${table('W')}${table('M')}${notesHtml()}`;
   if (showFig) chart('c-home', f, [{cls: 'W', ms: openLine('W'), pend: openPend('W')}, {cls: 'M', ms: openLine('M'), pend: openPend('M')}]);
@@ -344,15 +352,15 @@ function progression(f, sex, g) {
   const rows = ms.slice().reverse().map((m, i, arr) => {
     const prev = arr.slice(i + 1).find(x => x[key] && x.st !== 'pending' && x !== m);
     const imp = m[key] && prev ? (timed(f) ? `+${((m.v - prev.v) / 1000).toFixed(3)} km` : `−${hms(prev.v - m.v)}`) : '';
-    return `<tr data-id="${M.indexOf(m)}" class="${m === best ? 'cur' : ''} ${m.st === 'pending' ? 'pend' : ''}"><td class="nw">${day(m.date)}</td><td class="n">${markTxt(m, f)}</td>${timed(f) ? `<td class="n">${mi(m)}</td>` : ''}<td class="nw">${surfTag(m.surf)}${SURF === 'all' && m.ov ? '<span class="tag ov">overall</span>' : ''}</td><td class="n mute">${imp}</td><td>${ath(m.a)}${noteRef(m)}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}</td><td><span class="st">${STATUS[m.st]}</span></td></tr>`; }).join('');
+    return `<tr data-id="${M.indexOf(m)}" class="${m === best ? 'cur' : ''} ${m.st === 'pending' ? 'pend' : ''}"><td class="nw">${day(m.date)}</td><td class="n">${markTxt(m, f)}</td>${timed(f) ? `<td class="n">${mi(m)}</td>` : ''}<td class="nw">${surfTag(m.surf)}${SURF === 'all' && m.ov && surfsFor(m.f).length > 1 ? '<span class="tag ov">overall</span>' : ''}</td><td class="n mute">${imp}</td><td>${ath(m.a)}${noteRef(m)}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}</td><td><span class="st">${STATUS[m.st]}</span></td></tr>`; }).join('');
   const surfLine = surf => ms.filter(m => m.surf === surf && m.sv && m.st !== 'pending');
-  const ser = SURFS().map(s => ({cls: s, ms: surfLine(s), pend: ms.filter(m => m.surf === s && m.st === 'pending')}));
-  if (SURF === 'all') ser.ov = ms.filter(m => m.ov && m.st !== 'pending');
-  const label = SURF === 'all' ? 'Overall' : `${SNAME[SURF]} record`;
-  app.innerHTML = `<p class="crumb"><a href="#">American ultra records</a> › <a href="#${f}">${esc(EV[f])}</a>${agGroups(sex).includes(g) ? ` › <a href="${agHref(sex, g)}">All ${esc(agLabel(sex, g))} records</a>` : ''}</p>
+  const ser = surfsFor(f).map(s => ({cls: s, ms: surfLine(s), pend: ms.filter(m => m.surf === s && m.st === 'pending')}));
+  if (SURF === 'all' && surfsFor(f).length > 1) ser.ov = ms.filter(m => m.ov && m.st !== 'pending');
+  const label = SURF === 'all' && surfsFor(f).length > 1 ? 'Overall' : `${SNAME[surfsFor(f)[0]]} record`;
+  app.innerHTML = `<p class="crumb"><a href="#">American long-distance records</a> › <a href="#${f}">${esc(EV[f])}</a>${agGroups(sex).includes(g) ? ` › <a href="${agHref(sex, g)}">All ${esc(agLabel(sex, g))} records</a>` : ''}</p>
   <div class="head" style="--c:var(--${sex})"><h1>${esc(gLabel(sex, g))} · ${esc(EV[f])}</h1>${best ? `<div><div class="big">${markTxt(best, f)}${timed(f) ? `<small>${mi(best)} mi</small>` : ''}</div><div class="who">${label}: ${esc(A[best.a].name)}${SURF === 'all' ? ', ' + best.surf : ''}, ${day(best.date)}</div></div>` : ''}</div>
   <div class="chips" style="--c:var(--${sex})"><b>${SEX[sex]}</b>${chips}<span>·</span><a href="#${f}/${other}/${groups(f, other).includes(g) ? g : 'open'}" style="color:var(--${other})">${SEX[other]}</a><span>·</span><a href="#${f}/${sex}/ages">Chart across age groups</a></div>
-  ${ms.length ? `${fig('c-prog')}<div class="key">${SURFS().map(s => `<span><i style="background:var(--${s})"></i>${SNAME[s]} record</span>`).join('')}${SURF === 'all' ? '<span><i class="ovk"></i>Overall (best of either)</span>' : ''}<span>hollow dot = pending</span><span>${timed(f) ? 'km' : 'hours'}, by year</span></div>
+  ${ms.length ? `${fig('c-prog')}<div class="key">${surfsFor(f).map(s => `<span><i style="background:var(--${s})"></i>${SNAME[s]} record</span>`).join('')}${SURF === 'all' && surfsFor(f).length > 1 ? '<span><i class="ovk"></i>Overall (best of either)</span>' : ''}<span>hollow dot = pending</span><span>${timed(f) ? 'km' : 'time'}, by year</span></div>
   ${wrap(sex, 'Record history', 'newest first', `<th>Date</th><th class="n">${timed(f) ? 'km' : 'Time'}</th>${timed(f) ? '<th class="n">mi</th>' : ''}<th>Record</th><th class="n">Gain</th><th>Athlete</th><th class="n">Age</th><th>Place</th><th>Status</th>`, rows)}${notesHtml()}` : `<p class="mute">No ${SURF} records in this event and age group.</p>`}`;
   if (ms.length) chart('c-prog', f, ser);
 }
@@ -363,8 +371,8 @@ function athlete(id) {
   const all = M.filter(m => m.a === id).sort((x, y) => x.date.localeCompare(y.date) || D.order.indexOf(x.f) - D.order.indexOf(y.f));
   const ms = SURF === 'all' ? all : all.filter(m => m.surf === SURF);
   const held = ms.filter(m => m.st === 'current');
-  const rows = ms.map(m => `<tr><td class="nw">${day(m.date)}</td><td><a href="#${m.f}/${m.sex}/${m.g}" style="color:var(--${m.sex});font-weight:${m.st === 'current' ? 700 : 500}">${esc(SHORT[m.f])} ${esc(gName(m.g))}</a></td><td class="n">${markTxt(m, m.f)}</td><td class="n">${markSub(m, m.f)}</td><td class="nw">${surfTag(m.surf)}${SURF === 'all' && m.ov ? '<span class="tag ov">overall</span>' : ''}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}${noteRef(m)}</td><td><span class="st">${athSt(m)}</span></td></tr>`).join('');
-  app.innerHTML = `<p class="crumb"><a href="#">American ultra records</a></p>
+  const rows = ms.map(m => `<tr><td class="nw">${day(m.date)}</td><td><a href="#${m.f}/${m.sex}/${m.g}" style="color:var(--${m.sex});font-weight:${m.st === 'current' ? 700 : 500}">${esc(SHORT[m.f])} ${esc(gName(m.g))}</a></td><td class="n">${markTxt(m, m.f)}</td><td class="n">${markSub(m, m.f)}</td><td class="nw">${surfTag(m.surf)}${SURF === 'all' && m.ov && surfsFor(m.f).length > 1 ? '<span class="tag ov">overall</span>' : ''}</td><td class="n">${m.age ?? ''}</td><td>${place(m)}${noteRef(m)}</td><td><span class="st">${athSt(m)}</span></td></tr>`).join('');
+  app.innerHTML = `<p class="crumb"><a href="#">American long-distance records</a></p>
   <div class="head" style="--c:var(--${a.sex})"><div><h1>${esc(a.name)}</h1>${a.aka ? `<p class="aka">Also raced as ${a.aka.map(esc).join(' and ')}</p>` : ''}</div><div><div class="big">${held.length}</div><div class="who">current ${SURF === 'all' ? '' : SURF + ' '}record${held.length === 1 ? '' : 's'}</div></div></div>
   <p class="chips">${SEX[a.sex]} · ${ms.length} ${SURF === 'all' ? '' : SURF + ' '}record mark${ms.length === 1 ? '' : 's'}${SURF !== 'all' && all.length > ms.length ? ` (${all.length - ms.length} on ${SURF === 'road' ? 'track' : 'road'} hidden)` : ''} · ${a.duv ? `<a href="https://statistik.d-u-v.org/getresultperson.php?runner=${encodeURIComponent(a.duv)}" target="_blank" rel="noopener" style="color:var(--${a.sex})">DUV results ↗</a>` : '<span class="mute">Not found in the DUV database</span>'}</p>
   ${ms.length ? wrap(a.sex, 'Record marks', 'bold = current record', '<th>Date</th><th>Record</th><th class="n">Mark</th><th class="n"></th><th>Surface</th><th class="n">Age</th><th>Place</th><th>Status</th>', rows) : ''}${notesHtml()}`;
@@ -383,19 +391,20 @@ function ages(f, sex) {
   if (!ks.length) return notFound();
   const ov = s => (cur(s, 'open') || {}).m;
   noteList = [];
-  const table = wrap(sex, `${EV[f]} · ${SEX[sex]}`, 'Current American records', recHead('Age group'),
-    groups(f, sex).map(g => [g, list(f, sex, g)]).filter(([g, ms]) => hasSurf(ms)).map(([g, ms]) => `<tr><td class="cat"><a href="#${f}/${sex}/${g}" title="Record history">${gName(g)}</a></td>${recCells(f, ms)}</tr>`).join(''));
-  app.innerHTML = `<p class="crumb"><a href="#">American ultra records</a> › <a href="#${f}">${esc(EV[f])}</a></p>
+  const ss = surfsFor(f);
+  const table = wrap(sex, `${EV[f]} · ${SEX[sex]}`, 'Current American records', recHead('Age group', ss),
+    groups(f, sex).map(g => [g, list(f, sex, g)]).filter(([g, ms]) => hasSurf(ms, ss)).map(([g, ms]) => `<tr><td class="cat"><a href="#${f}/${sex}/${g}" title="Record history">${gName(g)}</a></td>${recCells(f, ms, ss)}</tr>`).join(''));
+  app.innerHTML = `<p class="crumb"><a href="#">American long-distance records</a> › <a href="#${f}">${esc(EV[f])}</a></p>
   <div class="head" style="--c:var(--${sex})"><h1>${esc(ADJ[f])} ${SEX[sex]}: records by age group</h1></div>
   <div class="chips" style="--c:var(--${sex})"><b>${SEX[sex]}</b>${D.order.filter(k => groups(k, sex).some(g => g !== 'open')).map(k => k === f ? `<span class="on">${esc(SHORT[k])}</span>` : `<a href="#${k}/${sex}/ages">${esc(SHORT[k])}</a>`).join(' · ')}<span>·</span><a href="#${f}/${other}/ages" style="color:var(--${other})">${SEX[other]}</a></div>
   <p class="lede">The current ${SURF === 'all' ? 'best record on road or track' : SURF + ' record'} for each masters age group, with ${SEX[other].toLowerCase()}'s in grey for comparison and the open records as dashed lines. ${T ? 'Higher is better.' : 'Faster times are higher.'} Click a point for that age group's history.</p>
   ${ageFig('c-ages', `${ADJ[f]} ${SEX[sex].toLowerCase()}'s records by age group`)}
-  <div class="akey" style="--sx:var(--${sex})"><span class="me"><i></i>${SEX[sex]}</span>${SURFS().map(k => `<span class="dot ${k}"><i></i>${SNAME[k]}</span>`).join('')}<span class="them"><i></i>${SEX[other]}</span><span class="ov"><i></i>Open record</span><span class="pd"><i></i>Pending</span><span>${T ? 'km' : 'hours'}</span></div>
+  <div class="akey" style="--sx:var(--${sex})"><span class="me"><i></i>${SEX[sex]}</span>${surfsFor(f).map(k => `<span class="dot ${k}"><i></i>${SNAME[k]}</span>`).join('')}<span class="them"><i></i>${SEX[other]}</span><span class="ov"><i></i>Open record</span><span class="pd"><i></i>Pending</span><span>${T ? 'km' : 'time'}</span></div>
   ${table}${notesHtml()}`;
   document.getElementById('c-ages').parentNode.style.setProperty('--sx', `var(--${sex})`);
   const val = m => T ? m.v / 1000 : m.v / 3600;
   ageChart({id: 'c-ages', sex, other, cats: ks, label: (g, narrow) => narrow ? g.slice(0, 2) : sex + g.slice(0, 2), up: T, val,
-    unit: v => T ? v : v + ' h', S, ov: {[sex]: ov(sex), [other]: ov(other)},
+    unit: (v, step, hi) => T ? v : tLabel(v, step, hi), S, ov: {[sex]: ov(sex), [other]: ov(other)},
     ovText: m => `Open ${T ? km(m) + ' km' : m.mark}`,
     tip: (m, s, g, pend) => `<b>${esc(s + g.slice(0, 2))}${pend ? ' · pending' : ''}</b><br>${markTxt(m, f)}${T ? ' · ' + mi(m) + ' mi' : ''} · ${m.surf}<br>${esc(A[m.a].name)}${m.age ? `, ${m.age}` : ''}<br><span>${day(m.date)}</span>`,
     href: (s, g) => `#${f}/${s}/${g}`});
@@ -411,7 +420,7 @@ function route() {
   else if (D.order.includes(h)) home(h);
   else landing();
   const f = (h.match(/^(\w+)/) || [])[1];
-  document.getElementById('nav').innerHTML = D.order.map(k => `<a href="#${k}" class="${k === f ? 'on' : ''}">${SHORT[k]}</a>`).join('');
+  document.getElementById('nav').innerHTML = D.rows.map(row => `<div>${row.filter(k => D.order.includes(k)).map(k => `<a href="#${k}" class="${k === f ? 'on' : ''}">${SHORT[k]}</a>`).join('')}</div>`).join('');
   draws.forEach(f => f()); window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);

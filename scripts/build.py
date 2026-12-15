@@ -12,8 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Track lists name the metric distances in meters; road lists in km. They are the same events.
-FORMAT = {'50000m': '50km', '100000m': '100km', '200000m': '200km'}
-ORDER = ['50km', '50mi', '100km', '100mi', '200km', '1000mi', '12hr', '24hr', '48hr', '144hr']
+FORMAT = {'15000m': '15km', '20000m': '20km', '25000m': '25km', '30000m': '30km',
+          '50000m': '50km', '100000m': '100km', '200000m': '200km'}
+# the event bar's two rows: distances up to the marathon (and the hour runs), then the ultras
+ROWS = [['5km', '8km', '10km', '12km', '15km', '10mi', '20km', 'half', '25km', '30km', '20mi', 'marathon', '1hr', '2hr'],
+        ['50km', '50mi', '100km', '100mi', '200km', '1000mi', '12hr', '24hr', '48hr', '144hr']]
+ORDER = ROWS[0] + ROWS[1]
 
 # Spelling variants of the same athlete in USATF's lists.
 ALIAS = {
@@ -23,7 +27,7 @@ ALIAS = {
     'Edward Rousseau': 'Ed Rousseau', 'Pamela Smith': 'Pam Smith', 'Steven Stowers': 'Steve Stowers',
     'Manuel Lovorde': 'Manuel Loverde', 'Cj Albertson': 'CJ Albertson', 'Andrea Mccarter': 'Andrea McCarter',
     'Marty Kanter-cronin': 'Marty Kanter-Cronin', 'C.Dipali Cunningham': 'Dipali Cunningham',
-    'Meghan Arbogast': 'Meghan Canfield', 'Meghan Laws': 'Meghan Canfield',
+    'Meghan Arbogast': 'Meghan Canfield', 'Meghan Laws': 'Meghan Canfield', 'Connor Mantz': 'Conner Mantz',
 }
 # other names an athlete has raced under; shown on the athlete page and found by search
 AKA = {'Meghan Canfield': ['Meghan Arbogast', 'Meghan Laws']}
@@ -101,7 +105,8 @@ for (fmt, sex, g), ms in groups.items():
 
 for m in marks:
     m.pop('last')
-data = dict(marks=marks, ath=ath, order=ORDER, updated=datetime.date.today().strftime('%-d %b %Y'))
+order = [f for f in ORDER if any(m['f'] == f for m in marks)]
+data = dict(marks=marks, ath=ath, order=order, rows=ROWS, updated=datetime.date.today().strftime('%-d %b %Y'))
 html = open(ROOT / 'src' / 'page.html').read().replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 (ROOT / 'site').mkdir(exist_ok=True)
 open(ROOT / 'site' / 'index.html', 'w').write(html)
