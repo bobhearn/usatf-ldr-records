@@ -337,6 +337,9 @@ for (surf, ev, sex, group), ms in marks.items():
             st = 'pending'
         elif not m['seen']:
             continue        # a pending claim that never became a record
+        elif any(x is not m and x['seen'] and not x['wo'] and x['date'] < m['date'] and better(ev, x['v'], m['v'])
+                 and listings[x['seen'][0]]['date'] <= first for x in ms) and not m['wo']:
+            st = 'anomaly'  # listed as a record, though an earlier listed record was better
         else:
             beaten = any(x is not m and x['seen'] and better(ev, x['v'], m['v']) and x['date'] >= m['date']
                          and listings[x['seen'][-1]]['date'] >= lastl for x in ms)
