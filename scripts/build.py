@@ -27,10 +27,10 @@ ALIAS = {
     'Edward Rousseau': 'Ed Rousseau', 'Pamela Smith': 'Pam Smith', 'Steven Stowers': 'Steve Stowers',
     'Manuel Lovorde': 'Manuel Loverde', 'Cj Albertson': 'CJ Albertson', 'Andrea Mccarter': 'Andrea McCarter',
     'Marty Kanter-cronin': 'Marty Kanter-Cronin', 'C.Dipali Cunningham': 'Dipali Cunningham',
-    'Meghan Arbogast': 'Meghan Canfield', 'Meghan Laws': 'Meghan Canfield', 'Connor Mantz': 'Conner Mantz',
+    'Meghan Arbogast': 'Meghan Canfield', 'Meghan Laws': 'Meghan Canfield', 'Connor Mantz': 'Conner Mantz', 'Linda Somers': 'Linda Somers Smith', 'Linda Somers-Smith': 'Linda Somers Smith',
 }
 # other names an athlete has raced under; shown on the athlete page and found by search
-AKA = {'Meghan Canfield': ['Meghan Arbogast', 'Meghan Laws']}
+AKA = {'Linda Somers Smith': ['Linda Somers'], 'Meghan Canfield': ['Meghan Arbogast', 'Meghan Laws']}
 SHOWN = {'current', 'superseded', 'removed', 'pending', 'anomaly', 'historical'}
 
 

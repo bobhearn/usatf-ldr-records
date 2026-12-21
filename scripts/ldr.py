@@ -4,14 +4,14 @@ The ultra rows in data/records.csv were curated by hand; this script leaves them
 rewrites only the rows for the events in EVENTS. Sources, oldest first:
   - Wayback copies of USATF's record lists: the 2002-2003 .shtml pages (open and masters),
     the view.asp open lists (2007-2019), and the byEvent.asp masters pages (2009-2019);
-  - Andy Carr's records files of December 2020 and 2021;
+  - Andy Carr's records files of December 2020, 2021, 2022, and 2023;
   - USATF's records database (usatf.org/record-views/records), read on the date in its file name.
 Each source is a "listing": the marks USATF showed as records (and as pending) on that date.
 A mark's status follows from the listings: current or pending if the latest listing shows it,
 superseded if a later listed record beat it, removed if it simply dropped off. Pending claims that
 never became records and are no longer pending are left out.
 
-Usage: python3 scripts/ldr.py [--andy DIR]   (Andy's files: DIR/n2020.json, DIR/n2021.json)
+Usage: python3 scripts/ldr.py [--andy DIR]   (Andy's files: DIR/n2020.json ... DIR/n2023.json)
 """
 import csv, json, re, sys, datetime, collections
 from pathlib import Path
@@ -247,8 +247,10 @@ def andy_listing(path, date, src):
 
 
 if ANDY:
-    for y in ('2020', '2021'):
-        listings.append(andy_listing(ANDY / f'n{y}.json', f'{y}-12-15', f'andy-{y}'))
+    # the date of each file, from its name (2020 and 2021: mid-December)
+    for y, d in (('2020', '2020-12-15'), ('2021', '2021-12-15'), ('2022', '2022-12-31'), ('2023', '2023-12-25')):
+        if (ANDY / f'n{y}.json').exists():
+            listings.append(andy_listing(ANDY / f'n{y}.json', d, f'andy-{y}'))
 
 dbf = sorted(RAW.glob('usatf-records-db-*.tsv'))[-1]
 dbdate = re.search(r'(\d{4}-\d\d-\d\d)', dbf.name)[1]
