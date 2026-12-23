@@ -4,14 +4,14 @@ The ultra rows in data/records.csv were curated by hand; this script leaves them
 rewrites only the rows for the events in EVENTS. Sources, oldest first:
   - Wayback copies of USATF's record lists: the 2002-2003 .shtml pages (open and masters),
     the view.asp open lists (2007-2019), and the byEvent.asp masters pages (2009-2019);
-  - Andy Carr's records files of December 2020, 2021, 2022, and 2023;
+  - Andy Carr's records files of December 2020 to 2025;
   - USATF's records database (usatf.org/record-views/records), read on the date in its file name.
 Each source is a "listing": the marks USATF showed as records (and as pending) on that date.
 A mark's status follows from the listings: current or pending if the latest listing shows it,
 superseded if a later listed record beat it, removed if it simply dropped off. Pending claims that
 never became records and are no longer pending are left out.
 
-Usage: python3 scripts/ldr.py [--andy DIR]   (Andy's files: DIR/n2020.json ... DIR/n2023.json)
+Usage: python3 scripts/ldr.py [--andy DIR]   (Andy's files: DIR/n2020.json ... DIR/n2025.json)
 """
 import csv, json, re, sys, datetime, collections
 from pathlib import Path
@@ -228,6 +228,10 @@ if mp.exists():
                              obs=parse_masters_byevent(r['text'], surf, ev)))
 
 
+# rows of Andy's files that are not records of the group they are filed under
+ANDY_SKIP = {('road', 'marathon', 'M', 'open', 'Elkanah Kibet')}   # 2:10:02 (2024 Trials), filed as the open record
+
+
 def andy_listing(path, date, src):
     obs = []
     for r in json.load(open(path)):
@@ -237,6 +241,8 @@ def andy_listing(path, date, src):
         if st not in ('ratified', 'ratified-s', '', 'pending'):
             continue
         if r['group'] not in GROUPS or r['event'] not in EVENTS[r['surface']]:
+            continue
+        if (r['surface'], r['event'], r['sex'], r['group'], r['athlete']) in ANDY_SKIP:
             continue
         place = r['place'].strip(', ').replace(' ,', '')
         place = re.sub(r'^, ', '', place)
@@ -248,7 +254,8 @@ def andy_listing(path, date, src):
 
 if ANDY:
     # the date of each file, from its name (2020 and 2021: mid-December)
-    for y, d in (('2020', '2020-12-15'), ('2021', '2021-12-15'), ('2022', '2022-12-31'), ('2023', '2023-12-25')):
+    for y, d in (('2020', '2020-12-15'), ('2021', '2021-12-15'), ('2022', '2022-12-31'), ('2023', '2023-12-25'),
+                 ('2024', '2024-12-21'), ('2025', '2025-12-22')):
         if (ANDY / f'n{y}.json').exists():
             listings.append(andy_listing(ANDY / f'n{y}.json', d, f'andy-{y}'))
 
@@ -306,7 +313,9 @@ for li, l in enumerate(listings):
         tol = 1.0 if not o['ev'].endswith('hr') else 2.0
         hit = None
         for m in marks[key]:
-            if abs(m['v'] - o['v']) <= tol and (days(m['date'], o['date']) <= 7 or last(m['athlete']) == last(o['athlete'])):
+            if (abs(m['v'] - o['v']) <= tol and (days(m['date'], o['date']) <= 7 or last(m['athlete']) == last(o['athlete']))
+                    # the same race, reported a few seconds apart by two sources
+                    or (last(m['athlete']) == last(o['athlete']) and days(m['date'], o['date']) <= 1 and abs(m['v'] - o['v']) <= .01 * m['v'])):
                 hit = m
                 break
         if not hit:
@@ -328,13 +337,22 @@ rows = []
 for (surf, ev, sex, group), ms in marks.items():
     cov = [li for li, l in enumerate(listings) if covers(l, surf, ev, group)]
     latest = cov[-1]
+    andys = [li for li in cov if listings[li]['src'].startswith('andy-')]
+    lastandy = andys[-1] if andys else None
     for m in ms:
         if m['seen']:
             first, lastl = listings[m['seen'][0]]['date'], listings[m['seen'][-1]]['date']
         else:
             first = lastl = ''
+        note = ''
         if latest in m['seen']:
             st = 'current'
+        elif lastandy is not None and lastandy in m['seen'] and not any(
+                x is not m and latest in x['seen'] and better(ev, x['v'], m['v']) for x in ms):
+            # ratified in Andy Carr's latest file and beaten by nothing on USATF's (older) online list
+            st = 'current'
+            note = ("Ratified, per USATF records keeper Andy Carr's December " + listings[lastandy]['src'][-4:]
+                    + " records file; USATF's online lists have not yet been updated.")
         elif latest in m['pseen']:
             st = 'pending'
         elif not m['seen']:
@@ -351,7 +369,7 @@ for (surf, ev, sex, group), ms in marks.items():
                          athlete=m['athlete'], age=m['age'], place=m['place'], date=m['date'], status=st,
                          first_listed=first, last_listed=lastl, n_snapshots=str(len(m['seen'])),
                          sources=' '.join(m['srcs']), pending_seen='Y' if m['pseen'] else '',
-                         women_only='Y' if m['wo'] else '', variants=' '.join(sorted(m['variants'])), note=''))
+                         women_only='Y' if m['wo'] else '', variants=' '.join(sorted(m['variants'])), note=note))
 
 # USATF also lists women-only records, a separate category. Keep a women-only mark only if it was the
 # best mark of its day: leave it out when a mixed-race record no later than it was better.
