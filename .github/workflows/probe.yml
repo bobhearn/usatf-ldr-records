@@ -1,0 +1,15 @@
+name: probe usatfldrrecords
+on: { push: { branches: [probe] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          curl -sL -m 30 -A "Mozilla/5.0" https://www.usatfldrrecords.org/ -o home.html -w "%{http_code} %{url_effective}\n"
+          sed -e 's/<[^>]*>/ /g' home.html | tr -s ' \n' | head -c 3000; echo
+          grep -oiE '<(a|form|select|option|input)[^>]*>[^<]{0,40}' home.html | head -150
+          for u in cgi-bin/listroadrecords.php cgi-bin/listtrackrecords.php; do
+            curl -sL -m 30 -A "Mozilla/5.0" https://www.usatfldrrecords.org/$u -o p.html -w "$u %{http_code}\n"
+            grep -oiE '<(form|select|option|input)[^>]*>[^<]{0,40}' p.html | head -120
+          done
