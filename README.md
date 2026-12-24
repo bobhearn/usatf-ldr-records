@@ -4,6 +4,10 @@ Record progressions for USA Track & Field's American long-distance running recor
 
 Site: https://bobhearn.github.io/usatf-ldr-records/
 
+## Links
+
+The part of the address before the `#` chooses which records are shown, as the two selectors at the top do: `?ultra` or `?shorter` (the marathon and under), and `?road` or `?track`, alone or together, as in `?ultra&track#24hr`. The part after the `#` names the page: an event (`#marathon`), an event's age group (`#100mi/M/55-59`), an age group (`#age-W60`), or an athlete (`#a-bob-hearn`). Changing a selector rewrites the address to match; an address with no `?` shows the visitor's last selection.
+
 ## Overall records
 
 USATF ratifies road and track records separately and keeps no overall record. The site also shows an **overall** view: a mark is an overall record when it beat the best ratified record then standing on either surface. This is our own derived view, not an official USATF category. Track lists call the metric distances 15,000 m, 20,000 m, and so on; they are paired with road's 15 km, 20 km, and so on. The marathon, half marathon, and the 5 to 12 km distances are road events only; 20 miles and the 1- and 2-hour runs are track events only.

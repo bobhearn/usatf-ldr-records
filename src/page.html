@@ -274,17 +274,24 @@ new ResizeObserver(() => draws.forEach(f => f())).observe(app);
 let SURF = 'all'; try { SURF = localStorage.getItem('usatf-surf') || 'all'; } catch (e) {}
 const SURFS = () => SURF === 'all' ? ['road', 'track'] : [SURF];
 const SNAME = {all: 'Road and track', road: 'Road', track: 'Track'};
+// the selection also lives in the address, before the #: ?ultra, ?shorter, ?road, ?track, or two of them (?ultra&track);
+// a plain address shows the visitor's last selection. Changing it rewrites the address without adding a history step.
+const QL = {shorter: 'short', short: 'short', marathon: 'short', ultra: 'ultra'};
+function syncURL() {
+  const q = [LEN === 'short' ? 'shorter' : LEN === 'ultra' ? 'ultra' : '', SURF === 'all' ? '' : SURF].filter(Boolean).join('&');
+  try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+}
 // distances: all, the marathon and shorter (the event bar's first row), or the ultras (its second)
 let LEN = 'all'; try { LEN = localStorage.getItem('usatf-len') || 'all'; } catch (e) {}
 const LENS = {all: 'All', short: 'Marathon & under', ultra: 'Ultra'};
 const EVS = () => LEN === 'all' ? D.order : D.order.filter(k => D.rows[LEN === 'short' ? 0 : 1].includes(k));
 function lenBar() { document.getElementById('len').innerHTML = Object.entries(LENS).map(([k, t]) => `<button type="button" data-l="${k}" class="${k === LEN ? 'on' : ''}" aria-pressed="${k === LEN}">${t}</button>`).join(''); }
-document.getElementById('len').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LEN = b.dataset.l; try { localStorage.setItem('usatf-len', LEN); } catch (err) {} lenBar();
+document.getElementById('len').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LEN = b.dataset.l; try { localStorage.setItem('usatf-len', LEN); } catch (err) {} lenBar(); syncURL();
   const f = (decodeURIComponent(location.hash.slice(1)).match(/^(\w+)/) || [])[1];
   if (D.order.includes(f) && !EVS().includes(f)) { location.hash = ''; return; }   // the event shown is not among the chosen distances
   const y = window.scrollY; route(); window.scrollTo(0, y); });
 function surfBar() { document.getElementById('surf').innerHTML = ['all', 'road', 'track'].map(k => `<button type="button" data-s="${k}" class="${k === SURF ? 'on' : ''}" aria-pressed="${k === SURF}">${k === 'all' ? 'All' : SNAME[k]}</button>`).join(''); }
-document.getElementById('surf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SURF = b.dataset.s; try { localStorage.setItem('usatf-surf', SURF); } catch (err) {} surfBar(); const y = window.scrollY; route(); window.scrollTo(0, y); });
+document.getElementById('surf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SURF = b.dataset.s; try { localStorage.setItem('usatf-surf', SURF); } catch (err) {} surfBar(); syncURL(); const y = window.scrollY; route(); window.scrollTo(0, y); });
 
 function cell(m, f, isOv, pend) {
   const p = pend.filter(x => !m || better(f, x.v, m.v)).map(x => `<div class="sub"><span class="tag pend">pending</span>${markTxt(x, f)}, ${esc(A[x.a].name)}</div>`).join('');
@@ -433,6 +440,13 @@ function route() {
   draws.forEach(f => f()); window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
+{ const ks = location.search.slice(1).toLowerCase().split(/[&,+]/).filter(Boolean);
+  if (ks.length) {
+    LEN = 'all'; SURF = 'all';
+    for (const k of ks) { if (QL[k]) LEN = QL[k]; else if (k === 'road' || k === 'track') SURF = k; }
+    try { localStorage.setItem('usatf-len', LEN); localStorage.setItem('usatf-surf', SURF); } catch (e) {}
+  }
+  syncURL(); }
 lenBar(); surfBar();
 const fold = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const q = document.getElementById('q'), hits = document.getElementById('hits');
