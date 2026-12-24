@@ -5,9 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for B in http://www.usatfldrrecords.org http://usatfldrrecords.org; do
-            echo "=== $B"; curl -4 -s -m 25 -A "Mozilla/5.0" -D hdr.txt $B/ -o home.html || echo "curl $?"
-            cat hdr.txt | head -12; wc -c home.html
+          set +e
+          for B in http://usatfldrrecords.org http://www.usatfldrrecords.org; do
+            echo "=== $B"; curl -4 -s -m 40 --retry 3 -A "Mozilla/5.0" -D hdr.txt $B/ -o home.html; echo "rc $?"
+            head -8 hdr.txt; wc -c home.html
             echo "== links"; grep -oiE 'href="[^"]*"' home.html | sort -u | head -60
             echo "== forms"; grep -oiE '<(form|select|option|input)[^>]*>[^<]{0,50}' home.html | head -150
           done
+          true
