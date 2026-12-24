@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          getent hosts usatfldrrecords.org www.usatfldrrecords.org || true
-          for u in http://usatfldrrecords.org/ https://usatfldrrecords.org/ http://www.usatfldrrecords.org/; do
-            curl -4 -v -m 25 -A "Mozilla/5.0" "$u" -o /dev/null 2>&1 | grep -E "Trying|Connected|HTTP/|Location|SSL|error|timed|refused|Failed" | head -8; echo "---"
-          done
+          B=http://www.usatfldrrecords.org
+          curl -4 -sL -m 30 -A "Mozilla/5.0" $B/ -o home.html
+          echo "== links"; grep -oiE 'href="[^"]*"' home.html | sort -u | head -60
+          echo "== forms"; grep -oiE '<(form|select|option|input)[^>]*>[^<]{0,50}' home.html | head -200
