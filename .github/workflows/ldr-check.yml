@@ -12,5 +12,10 @@ jobs:
         with: { python-version: "3.12" }
       # A failed run (= something to review) sends the repository owner GitHub's failure email.
       # The run's summary page shows the list; the log also has every fetched row (DATA lines).
-      - run: python scripts/ldr_check.py --dump | tee out.txt | grep -v '^DATA ' >> "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - run: |
+          set +e
+          python scripts/ldr_check.py --dump > out.txt; rc=$?
+          grep -v '^DATA ' out.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          grep '^DATA ' out.txt
+          exit $rc
         shell: bash
