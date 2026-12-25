@@ -6,8 +6,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 scripts/ldr_check.py --save site.json > out.txt || true
-          curl -4 -s -m 40 http://usatfldrrecords.org/key.html | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' > key.txt
-          curl -4 -s -m 40 -d "Gender=women&EventRequest=100mi" http://usatfldrrecords.org/cgi-bin/listroadrecords.php > w100.html
-      - uses: actions/upload-artifact@v4
-        with: { name: site, path: "site.json\nout.txt\nkey.txt\nw100.html" }
+          echo "=== KEY"; curl -4 -s -m 40 http://usatfldrrecords.org/key.html | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 3000; echo
+          echo "=== W100"; curl -4 -s -m 40 -d "Gender=women&EventRequest=100mi" http://usatfldrrecords.org/cgi-bin/listroadrecords.php | sed -n '/<tr/,$p' | tr -d '\n' | sed 's/<tr/\n<tr/g' | head -12 | cut -c1-600
