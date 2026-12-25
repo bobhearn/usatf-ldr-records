@@ -10,7 +10,7 @@ The site's HTTPS is broken, so this uses plain HTTP.
     python3 scripts/ldr_check.py --dump     # also print each fetched row (DATA {json})
 
 USATF marks women-only records with #; those count only where no better mixed-race record is listed.
-Marks flagged ^ are left out. A mark shaded silver is also a world record.
+Marks flagged ^ are left out. A mark shaded silver was a world record when it was set.
 """
 import csv, datetime, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -66,7 +66,7 @@ def parse(page, surf, ev, sex):
         name, age = (m[1].strip(), m[2]) if m else (cell[1], '')
         mark = cell[2]
         pend = '*' in mark
-        wr = 'silver' in tds[2][0].lower()               # shaded silver: also a world record
+        wr = 'silver' in tds[2][0].lower()               # shaded silver: a world record when it was set
         sym = ''.join(ch for ch in mark if ch in '^#')   # USATF's marks for bests that are not records (see its key)
         mark = mark.replace('*', '').replace('^', '').replace('#', '').strip()
         d = re.search(r'(\d\d)/(\d\d)/(\d{4})', cell[5])
@@ -160,7 +160,7 @@ def main():
         out.append(f'## Records USATF lists that we do not have ({len(new)})')
         out += ['- ' + fmt(s) for s, o in new]
     if wrs:
-        out.append(f'## Marks USATF now flags as world records ({len(wrs)})')
+        out.append(f'## Marks USATF flags as world records when set ({len(wrs)})')
         out += ['- ' + fmt(s) for s, o in wrs]
     if gone:
         out.append(f'## Our current or pending marks that USATF no longer lists ({len(gone)})')
