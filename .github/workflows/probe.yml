@@ -4,9 +4,7 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          set +e
-          B=http://usatfldrrecords.org
-          curl -4 -s -m 40 --retry 3 -A "Mozilla/5.0" -d "Gender=men&EventRequest=100mi" $B/cgi-bin/listtrackrecords.php -o r.html
-          echo "=== RESULT"; wc -c r.html; sed -e 's/></>\n</g' r.html | head -120
-          true
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ldr_check.py --save site.json; echo "rc $?"
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: site.json }
