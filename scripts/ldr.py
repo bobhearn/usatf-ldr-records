@@ -365,16 +365,12 @@ for (surf, ev, sex, group), ms in marks.items():
         note = ''
         if latest in m['seen']:
             st = 'current'
-        elif lastandy is not None and lastandy in m['seen'] and not any(
-                x is not m and latest in x['seen'] and better(ev, x['v'], m['v']) for x in ms):
-            # ratified in Andy Carr's latest file and beaten by nothing on USATF's (older) online list
-            st = 'current'
-            note = ("Ratified, per USATF records keeper Andy Carr's December " + listings[lastandy]['src'][-4:]
-                    + " records file; USATF's online lists have not yet been updated.")
         elif latest in m['pseen']:
             st = 'pending'
         elif not m['seen']:
             continue        # a pending claim that never became a record
+        # (usatfldrrecords.org, the latest listing, is USATF's official list: a record Andy Carr's files called
+        # ratified but that list does not show counts as removed)
         elif any(x is not m and x['seen'] and not x['wo'] and x['date'] < m['date'] and better(ev, x['v'], m['v'])
                  and listings[x['seen'][0]]['date'] <= first for x in ms) and not m['wo']:
             st = 'anomaly'  # listed as a record, though an earlier listed record was better
