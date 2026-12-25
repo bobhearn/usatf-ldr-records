@@ -143,7 +143,11 @@ const standing = (ms, surf) => { const r = ms.filter(m => m.st !== 'pending' && 
 const currentSurf = (ms, surf) => ms.filter(m => m.surf === surf && m.st === 'current').sort((a, b) => better(a.f, a.v, b.v) ? -1 : 1)[0] || null;
 const pendingSurf = (ms, surf) => ms.filter(m => m.surf === surf && m.st === 'pending');
 let noteList = [];
-const noteRef = m => { const n = [m.wo ? 'Set in a women-only race.' : '', m.note, m.st === 'anomaly' ? 'Listed by USATF as a record, though it does not beat an earlier mark on their list.' : ''].filter(Boolean).join(' '); if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup><a href="#" title="${esc(n)}" onclick="return false">${k + 1}</a></sup>`; };
+const monYr = d => { const [y, m] = d.split('-').map(Number); return `${MON[m - 1]} ${y}`; };
+// the "removed from list" and "listed" statuses explain themselves in a footnote
+const stNote = m => m.st === 'removed' ? `USATF listed this as a record${m.last ? ` until ${monYr(m.last)}` : ''}, then dropped it from its list without its being beaten.`
+  : m.st === 'anomaly' ? 'USATF listed this as a record, though an earlier mark on its list was better.' : '';
+const noteRef = m => { const n = [m.wo ? 'Set in a women-only race.' : '', m.note, stNote(m)].filter(Boolean).join(' '); if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup><a href="#" title="${esc(n)}" onclick="return false">${k + 1}</a></sup>`; };
 const notesHtml = () => noteList.length ? `<ol class="notes">${noteList.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '';
 const wrap = (sex, title, note, head, body) => `<div class="scroll"><table class="rec" style="--t:var(--${sex});--c:var(--${sex})"><thead><tr class="ttl"><th colspan="20"><span>${title}</span><small>${note}</small></th></tr><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 const place = m => m.ev ? `<a class="race" href="https://statistik.d-u-v.org/getresultevent.php?event=${encodeURIComponent(m.ev)}" target="_blank" rel="noopener" title="Race results on DUV">${esc(m.place)}</a>` : esc(m.place);
