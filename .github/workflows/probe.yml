@@ -7,8 +7,6 @@ jobs:
       - run: |
           set +e
           B=http://usatfldrrecords.org
-          g() { curl -4 -s -m 40 --retry 3 -A "Mozilla/5.0" "$@"; }
-          for pg in recordsroadbyevent.html recordstrackbyevent.html; do
-            g $B/$pg -o p.html; echo "=== $pg"; grep -iE '<form|<select|<option|<input|action=|name=' p.html | head -80
-          done
+          curl -4 -s -m 40 --retry 3 -A "Mozilla/5.0" -d "Gender=men&EventRequest=100mi" $B/cgi-bin/listtrackrecords.php -o r.html
+          echo "=== RESULT"; wc -c r.html; sed -e 's/></>\n</g' r.html | head -120
           true
