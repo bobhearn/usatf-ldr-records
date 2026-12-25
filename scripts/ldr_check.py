@@ -113,6 +113,7 @@ def main():
     if '--dump' in sys.argv:
         for r in site:
             print('DATA ' + json.dumps(r, separators=(',', ':')))
+    listed = site    # everything listed, for the "no longer lists" check
     # ^ marks are left out; a women-only (#) record counts only where no better mixed-race record is listed
     better = lambda ev, a, b: a > b if ev.endswith('hr') else a < b
     site = [r for r in site if '^' not in r['sym'] and not ('#' in r['sym'] and any(
@@ -142,7 +143,7 @@ def main():
             continue
         if (o['surface'], o['event'], o['sex']) in unread:
             continue
-        if not any(key(s) == key(o) and same(o, s) for s in site):
+        if not any(key(s) == key(o) and same(o, s) for s in listed):
             gone.append(o)
     fmt = lambda s: f"{s['surface']} {s['event']} {s['sex']} {s['group']}: {s['mark']} {s['athlete']} ({s['age']}), {s['place']}, {s['date']}"
     out = []
