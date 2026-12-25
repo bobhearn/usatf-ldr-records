@@ -145,7 +145,9 @@ const pendingSurf = (ms, surf) => ms.filter(m => m.surf === surf && m.st === 'pe
 let noteList = [];
 const monYr = d => { const [y, m] = d.split('-').map(Number); return `${MON[m - 1]} ${y}`; };
 // the "removed from list" and "listed" statuses explain themselves in a footnote
-const stNote = m => m.st === 'removed' ? `USATF listed this as a record${m.last ? ` until ${monYr(m.last)}` : ''}, then dropped it from its list without its being beaten.`
+// (a last listing from 2020 on is one of Andy Carr's year-end files, not an archived USATF list)
+const stNote = m => m.st === 'removed' ? (m.last >= '2020' ? `Listed as a record in USATF records keeper Andy Carr's year-end files through ${monYr(m.last)}, but not on USATF's current list.`
+    : `USATF listed this as a record${m.last ? ` until ${monYr(m.last)}` : ''}, then dropped it from its list without its being beaten.`)
   : m.st === 'anomaly' ? 'USATF listed this as a record, though an earlier mark on its list was better.' : '';
 const noteRef = m => { const n = [m.wo ? 'Set in a women-only race.' : '', m.note, stNote(m)].filter(Boolean).join(' '); if (!n) return ''; let k = noteList.indexOf(n); if (k < 0) k = noteList.push(n) - 1; return `<sup><a href="#" title="${esc(n)}" onclick="return false">${k + 1}</a></sup>`; };
 const notesHtml = () => noteList.length ? `<ol class="notes">${noteList.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '';
