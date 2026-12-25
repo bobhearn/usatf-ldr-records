@@ -56,7 +56,7 @@ for r in rows:
     marks.append(dict(f=FORMAT.get(r['event'], r['event']), sex=r['sex'], g=r['group'], surf=r['surface'],
                       v=float(r['value']), mark=r['mark'], a=aid, age=int(r['age']) if r['age'] else None,
                       place=r['place'], date=r['date'], st=r['status'], last=r['last_listed'],
-                      wo=r['women_only'] == 'Y', note=r['note'], ev=duv['events'].get(key, '').rstrip('?')))
+                      wo=r['women_only'] == 'Y', wr=r.get('world_record') == 'Y', note=r['note'], ev=duv['events'].get(key, '').rstrip('?')))
 
 # USATF's current list sometimes still shows a record after a better one in the same group was
 # ratified (for example both Pam Smith's and Marisa Lizak's W45 road 24 hours). Only the best

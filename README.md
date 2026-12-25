@@ -42,7 +42,7 @@ Spelling variants of athletes' names are merged in `scripts/build.py` (`ALIAS`).
 
 ## Weekly check
 
-`python scripts/ldr_check.py` reads USATF's LDR records site (usatfldrrecords.org, over plain HTTP, since its HTTPS is broken) and compares it with `data/records.csv`: new pending claims, pending claims now listed as records, records we don't have, and current or pending marks of ours the site no longer lists. It runs every Monday on GitHub; a failed run means there is something to review, listed on the run's summary page. With `--dump` it also prints every row it read; saved as `data/raw/usatfldrrecords-DATE.jsonl`, those rows are the latest listing `scripts/ldr.py` uses for the shorter events. The site marks pending claims with `*` and women-only records with `#`.
+`python scripts/ldr_check.py` reads USATF's LDR records site (usatfldrrecords.org, over plain HTTP, since its HTTPS is broken) and compares it with `data/records.csv`: new pending claims, pending claims now listed as records, records we don't have, and current or pending marks of ours the site no longer lists. It runs every Monday on GitHub; a failed run means there is something to review, listed on the run's summary page. With `--dump` it also prints every row it read; saved as `data/raw/usatfldrrecords-DATE.jsonl`, those rows are the latest listing `scripts/ldr.py` uses for the shorter events. The site marks pending claims with `*` and women-only records with `#`, and shades a mark silver when it is also a world record (open or age group); that sets `world_record` = `Y` in records.csv, shown on the site as a tag while the record stands.
 
 ## Building
 

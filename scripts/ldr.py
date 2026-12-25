@@ -292,7 +292,7 @@ for f in sorted(RAW.glob('usatfldrrecords-*.jsonl')):
         v = float(r['value'])
         obs.append(dict(surf=r['surface'], ev=r['event'], sex=r['sex'], group=r['group'], v=v,
                         mark=fmt_mark(v, r['event'], r['mark']), athlete=fixcase(r['athlete'].replace('  ', ' ')),
-                        age=r['age'], place=r['place'], date=r['date'], pend=r['pending'], wo='#' in r['sym']))
+                        age=r['age'], place=r['place'], date=r['date'], pend=r['pending'], wo='#' in r['sym'], wr=bool(r.get('wr'))))
     listings.append(dict(date=re.search(r'(\d{4}-\d\d-\d\d)', f.name)[1], src='usatfldr', scope='all', obs=obs))
 listings.sort(key=lambda l: l['date'])
 
@@ -335,10 +335,13 @@ for li, l in enumerate(listings):
                 break
         if not hit:
             hit = dict(o, seen=[], pseen=[], srcs=[], variants=set())
+            hit['wr'] = False
             marks[key].append(hit)
         (hit['pseen'] if o['pend'] else hit['seen']).append(li)
         if l['src'] not in hit['srcs']:
             hit['srcs'].append(l['src'])
+        if o.get('wr'):
+            hit['wr'] = True
         if o['mark'] != hit['mark']:
             hit['variants'].add(o['mark'])
         # later and more detailed sources win for the descriptive fields
@@ -384,7 +387,8 @@ for (surf, ev, sex, group), ms in marks.items():
                          athlete=m['athlete'], age=m['age'], place=m['place'], date=m['date'], status=st,
                          first_listed=first, last_listed=lastl, n_snapshots=str(len(m['seen'])),
                          sources=' '.join(m['srcs']), pending_seen='Y' if m['pseen'] else '',
-                         women_only='Y' if m['wo'] else '', variants=' '.join(sorted(m['variants'])), note=note))
+                         women_only='Y' if m['wo'] else '', variants=' '.join(sorted(m['variants'])), note=note,
+                         world_record='Y' if m['wr'] else ''))
 
 # USATF also lists women-only records, a separate category. Keep a women-only mark only if it was the
 # best mark of its day: leave it out when a mixed-race record no later than it was better.
@@ -408,6 +412,8 @@ rows = [r for r in rows if r not in moved]
 path = ROOT / 'data' / 'records.csv'
 old = list(csv.DictReader(open(path)))
 fields = list(old[0].keys())
+if 'world_record' not in fields:
+    fields.append('world_record')
 ours = {(s, e) for s, es in EVENTS.items() for e in es}
 keep = [r for r in old if (r['surface'], r['event']) not in ours]
 rows.sort(key=lambda r: (r['surface'], r['event'], r['sex'], r['group'], r['date']))
