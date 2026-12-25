@@ -45,6 +45,10 @@ def better(fmt, a, b):
 rows = list(csv.DictReader(open(ROOT / 'data' / 'records.csv')))
 # DUV runner ids by athlete name, and DUV event ids by mark (surface|event|sex|group|date|value)
 duv = json.load(open(ROOT / 'data' / 'duv.json')) if (ROOT / 'data' / 'duv.json').exists() else {'athletes': {}, 'events': {}}
+# current IAU world records (open or age group), from scripts/iau_wr.py
+iau = set()
+if (ROOT / 'data' / 'iau_wr.csv').exists():
+    iau = {(r['surface'], r['event'], r['sex'], r['group'], r['date'], r['mark']) for r in csv.DictReader(open(ROOT / 'data' / 'iau_wr.csv'))}
 marks, ath = [], {}
 for r in rows:
     if r['status'] not in SHOWN:
@@ -56,7 +60,8 @@ for r in rows:
     marks.append(dict(f=FORMAT.get(r['event'], r['event']), sex=r['sex'], g=r['group'], surf=r['surface'],
                       v=float(r['value']), mark=r['mark'], a=aid, age=int(r['age']) if r['age'] else None,
                       place=r['place'], date=r['date'], st=r['status'], last=r['last_listed'],
-                      wo=r['women_only'] == 'Y', wr=r.get('world_record') == 'Y', note=r['note'], ev=duv['events'].get(key, '').rstrip('?')))
+                      wo=r['women_only'] == 'Y', wr=r.get('world_record') == 'Y',
+                      cwr=(r['surface'], r['event'], r['sex'], r['group'], r['date'], r['mark']) in iau, note=r['note'], ev=duv['events'].get(key, '').rstrip('?')))
 
 # USATF's current list sometimes still shows a record after a better one in the same group was
 # ratified (for example both Pam Smith's and Marisa Lizak's W45 road 24 hours). Only the best

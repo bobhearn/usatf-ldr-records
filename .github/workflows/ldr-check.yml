@@ -1,4 +1,4 @@
-name: Weekly check of USATF's LDR records site
+name: Weekly check of USATF's LDR records site and IAU's world records
 on:
   schedule:
     - cron: "17 15 * * 1"   # Mondays
@@ -15,6 +15,7 @@ jobs:
       - run: |
           set +e
           python scripts/ldr_check.py --dump > out.txt; rc=$?
+          python scripts/iau_wr.py --check >> out.txt || rc=1
           grep -v '^DATA ' out.txt | tee -a "$GITHUB_STEP_SUMMARY"
           grep '^DATA ' out.txt
           exit $rc

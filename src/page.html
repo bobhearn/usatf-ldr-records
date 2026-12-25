@@ -76,7 +76,7 @@ table.rec{width:100%;border-collapse:collapse;font-size:14px}
 .mute{color:var(--mute)}
 .tag{display:inline-block;font:600 11px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 5px;border-radius:3px;margin-right:4px;white-space:nowrap;vertical-align:1px}
 .tag.road{background:var(--road);color:#fff}.tag.track{background:var(--track);color:#fff}.tag.ov{background:var(--ink);color:var(--bg)}
-.tag.wr{background:#c3c9d0;color:#1b1f24}
+.tag.wr{background:#c3c9d0;color:#1b1f24}.tag.wr.cur{background:#d4a72c;color:#1b1f24}
 .tag.ovx{border:1px solid var(--mute);color:var(--mute);background:none}
 .tag.pend{border:1px solid var(--mute);color:var(--mute)}
 .st{font-size:13px;white-space:nowrap;color:var(--mute)}
@@ -111,7 +111,7 @@ sup a{color:var(--c);text-decoration:none;font-weight:700}
 <h2>About these records</h2>
 <p>USA Track &amp; Field ratifies American records separately for road and for track, and keeps no overall record. Each page here shows both, plus an <b>overall</b> view: a mark counts as an overall record when it beat the best ratified record then standing on either surface. Overall records are our own derived view, not an official USATF category.</p>
 <p>Marks marked <i>historical</i> are from before USATF's archived lists begin (2002) and come from other sources, named in their notes; they may not have been ratified.</p>
-<p>The records come from every copy of USATF's long-distance record lists archived on the Wayback Machine (October 2002 to November 2019, from usatf.org/statistics/records), from USATF records keeper Andy Carr's records files of December 2020 through 2025, which also list earlier records that had since been beaten, and from USATF's current lists: the ultra records at usatfldrrecords.org and, for 5 km to the marathon and the 1- and 2-hour runs, USATF's records database (December 2026). A mark appears in a progression if USATF ever listed it as a record. Records set and broken between two archived copies, or between December 2025 and now, may be missing. Pending claims that USATF later dropped without their being beaten are left out; marks USATF removed from its lists are shown as removed. The track 5,000 m and 10,000 m are not here: USATF keeps them as track and field records, outside its long-distance running lists, which on the track start at 15,000 m. A record tagged <span class="tag wr">WR when set</span> or <span class="tag wr">age-group WR when set</span> is one USATF's list shows as a world record, open or for its age group, at the time it was set; it may since have been beaten. USATF flags only the records on its current list. USATF also keeps separate women-only records; one appears here only if it was the best mark of its day. Age groups are USATF's, by age on the day of the race. Distances in miles are converted from kilometers.</p>
+<p>The records come from every copy of USATF's long-distance record lists archived on the Wayback Machine (October 2002 to November 2019, from usatf.org/statistics/records), from USATF records keeper Andy Carr's records files of December 2020 through 2025, which also list earlier records that had since been beaten, and from USATF's current lists: the ultra records at usatfldrrecords.org and, for 5 km to the marathon and the 1- and 2-hour runs, USATF's records database (December 2026). A mark appears in a progression if USATF ever listed it as a record. Records set and broken between two archived copies, or between December 2025 and now, may be missing. Pending claims that USATF later dropped without their being beaten are left out; marks USATF removed from its lists are shown as removed. The track 5,000 m and 10,000 m are not here: USATF keeps them as track and field records, outside its long-distance running lists, which on the track start at 15,000 m. A record tagged <span class="tag wr cur">current WR</span> or <span class="tag wr cur">current age-group WR</span> is listed by IAU (for the ultras it keeps: 50 km to 6 days, not 200 km or 1000 miles) as the current world record. One tagged <span class="tag wr">WR when set</span> is shown by USATF's list as a world record, open or for its age group, when it was set; it may since have been beaten. USATF also keeps separate women-only records; one appears here only if it was the best mark of its day. Age groups are USATF's, by age on the day of the race. Distances in miles are converted from kilometers.</p>
 <p>In the ultra events, athlete and race links go to the DUV ultramarathon statistics database, matched by name, date, and mark.</p>
 <p>Sources: <a href="https://www.usatfldrrecords.org/">USATF LDR records</a> · <a href="https://www.usatf.org/record-views/records">USATF records database</a> · <a href="https://web.archive.org/web/2019*/usatf.org/statistics/records/*">Wayback Machine</a> · <a href="https://statistik.d-u-v.org/">DUV statistics</a>. <span id="upd"></span></p>
 </footer>
@@ -152,8 +152,13 @@ const stillOverall = m => m.ov && !list(m.f, m.sex, m.g).some(x => x !== m && x.
 // athlete pages: "current" for a mark that is still the overall record; otherwise name the surface record it still holds
 const athSt = m => m.st !== 'current' ? STATUS[m.st] : SURF === 'all' && !stillOverall(m) ? `current ${m.surf} record` : 'current';
 const surfTag = s => `<span class="tag ${s}">${s}</span>`;
-// USATF shades a mark silver when it was a world record (open or for its age group) when it was set
-const wrTag = m => m.wr ? ` <span class="tag wr" title="USATF flags this mark as a world record${m.g === 'open' ? '' : ' for its age group'} at the time it was set">${m.g === 'open' ? 'WR when set' : 'age-group WR when set'}</span>` : '';
+// "current WR": a standing record that IAU lists as the current world record (scripts/iau_wr.py);
+// "WR when set": USATF shades the mark silver as a world record (open or age group) when it was set
+const wrTag = m => {
+  const ag = m.g === 'open' ? '' : 'age-group ';
+  if (m.cwr && m.st === 'current') return ` <span class="tag wr cur" title="IAU lists this as the current ${ag}world record">current ${ag}WR</span>`;
+  return m.wr ? ` <span class="tag wr" title="USATF flags this mark as a ${ag}world record at the time it was set">${ag}WR when set</span>` : '';
+};
 const STATUS = {current: 'current', superseded: 'superseded', removed: 'removed from list', pending: 'pending', anomaly: 'listed', historical: 'historical'};
 
 /* time axes: values in hours; steps from 10 seconds to 200 hours */
