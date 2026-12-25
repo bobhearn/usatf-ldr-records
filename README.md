@@ -40,6 +40,10 @@ DUV runner and race ids (ultras only) are in `data/duv.json`, matched by name, r
 
 Spelling variants of athletes' names are merged in `scripts/build.py` (`ALIAS`).
 
+## Weekly check
+
+`python scripts/ldr_check.py` reads USATF's LDR records site (usatfldrrecords.org, over plain HTTP, since its HTTPS is broken) and compares it with `data/records.csv`: new pending claims, pending claims now listed as records, records we don't have, and current or pending marks of ours the site no longer lists. It runs every Monday on GitHub; a failed run means there is something to review, listed on the run's summary page. With `--dump` it also prints every row it read; saved as `data/raw/usatfldrrecords-DATE.jsonl`, those rows are the latest listing `scripts/ldr.py` uses for the shorter events. The site marks pending claims with `*` and women-only records with `#`.
+
 ## Building
 
 `python scripts/ldr.py --andy DIR` rebuilds the rows for the shorter events (DIR holds Andy Carr's files, converted to JSON; they are not in the repository). `python scripts/build.py` writes `site/index.html` from `src/page.html` and the data. GitHub Actions builds and publishes it on every push to `main`.

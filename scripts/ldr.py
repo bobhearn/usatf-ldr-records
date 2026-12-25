@@ -5,7 +5,8 @@ rewrites only the rows for the events in EVENTS. Sources, oldest first:
   - Wayback copies of USATF's record lists: the 2002-2003 .shtml pages (open and masters),
     the view.asp open lists (2007-2019), and the byEvent.asp masters pages (2009-2019);
   - Andy Carr's records files of December 2020 to 2025;
-  - USATF's records database (usatf.org/record-views/records), read on the date in its file name.
+  - USATF's records database (usatf.org/record-views/records), read on the date in its file name;
+  - USATF's LDR records site (usatfldrrecords.org), read on the date in its file name: the most current.
 Each source is a "listing": the marks USATF showed as records (and as pending) on that date.
 A mark's status follows from the listings: current or pending if the latest listing shows it,
 superseded if a later listed record beat it, removed if it simply dropped off. Pending claims that
@@ -279,6 +280,20 @@ for r in csv.DictReader(open(dbf), delimiter='\t'):
                     place=loc, date=f'{y}-{int(m):02d}-{int(d):02d}', pend=r['status_ratified_pending'] == 'pending',
                     wo=r['women_only'] == 'yes'))
 listings.append(dict(date=dbdate, src='usatf-db', scope='all', obs=obs))
+
+# usatfldrrecords.org (USATF's LDR committee list, fetched by scripts/ldr_check.py --dump): the most current
+# list, one record per group plus pending claims. # marks a women-only record; marks flagged ^ are left out.
+for f in sorted(RAW.glob('usatfldrrecords-*.jsonl')):
+    obs = []
+    for line in open(f):
+        r = json.loads(line)
+        if '^' in r['sym'] or r['event'] not in EVENTS[r['surface']] or r['group'] not in GROUPS or not r['date']:
+            continue
+        v = float(r['value'])
+        obs.append(dict(surf=r['surface'], ev=r['event'], sex=r['sex'], group=r['group'], v=v,
+                        mark=fmt_mark(v, r['event'], r['mark']), athlete=fixcase(r['athlete'].replace('  ', ' ')),
+                        age=r['age'], place=r['place'], date=r['date'], pend=r['pending'], wo='#' in r['sym']))
+    listings.append(dict(date=re.search(r'(\d{4}-\d\d-\d\d)', f.name)[1], src='usatfldr', scope='all', obs=obs))
 listings.sort(key=lambda l: l['date'])
 
 
