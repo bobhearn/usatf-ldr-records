@@ -7,6 +7,10 @@ The site's HTTPS is broken, so this uses plain HTTP.
 
     python3 scripts/ldr_check.py            # fetch and compare
     python3 scripts/ldr_check.py --save F   # also save what was fetched, as JSON, to F
+    python3 scripts/ldr_check.py --dump     # also print each fetched row (DATA {json})
+
+Marks USATF flags with ^ or # (bests that are not records, such as women-only races; see the site's key)
+are left out of the comparison.
 """
 import csv, datetime, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -60,12 +64,13 @@ def parse(page, surf, ev, sex):
         m = re.match(r'(.*?)\s*\((\d+)\)\s*$', cell[1])
         name, age = (m[1].strip(), m[2]) if m else (cell[1], '')
         mark = cell[2]
-        pend = '*' in mark or 'bgcolor' in tds[2][0].lower()
-        mark = mark.replace('*', '').strip()
+        pend = '*' in mark
+        sym = ''.join(ch for ch in mark if ch in '^#')   # USATF's marks for bests that are not records (see its key)
+        mark = mark.replace('*', '').replace('^', '').replace('#', '').strip()
         d = re.search(r'(\d\d)/(\d\d)/(\d{4})', cell[5])
         rows.append(dict(surface=surf, event=ev, sex='M' if sex == 'men' else 'W', group=group, athlete=name, age=age,
                          mark=mark, value=value(mark, ev), place=cell[4], date=f'{d[3]}-{d[1]}-{d[2]}' if d else '',
-                         pending=pend, flags=cell[3]))
+                         pending=pend, sym=sym))
     return rows
 
 
@@ -87,12 +92,27 @@ def same(a, b):
 
 
 def main():
-    site = []
+    site, unread = [], []
     for surf, codes in (('road', ROAD), ('track', TRACK)):
         for code, ev in codes.items():
             for sex in ('men', 'women'):
-                site += parse(fetch(surf, sex, code), surf, ev, sex)
-                time.sleep(0.5)
+                rows = []
+                for attempt in range(4):        # the site sometimes answers with an empty page
+                    try:
+                        rows = parse(fetch(surf, sex, code), surf, ev, sex)
+                    except RuntimeError:
+                        rows = []
+                    if rows:
+                        break
+                    time.sleep(10 * (attempt + 1))
+                if not rows:
+                    unread.append((surf, ev, 'M' if sex == 'men' else 'W'))
+                site += rows
+                time.sleep(1.5)
+    if '--dump' in sys.argv:
+        for r in site:
+            print('DATA ' + json.dumps(r, separators=(',', ':')))
+    site = [r for r in site if not r['sym']]
     if '--save' in sys.argv:
         Path(sys.argv[sys.argv.index('--save') + 1]).write_text(json.dumps(site, indent=0))
     ours = list(csv.DictReader(open(ROOT / 'data' / 'records.csv')))
@@ -115,6 +135,8 @@ def main():
     for o in ours:
         if o['status'] not in ('current', 'pending') or 'online lists' in o['note']:
             continue
+        if (o['surface'], o['event'], o['sex']) in unread:
+            continue
         if not any(key(s) == key(o) and same(o, s) for s in site):
             gone.append(o)
     fmt = lambda s: f"{s['surface']} {s['event']} {s['sex']} {s['group']}: {s['mark']} {s['athlete']} ({s['age']}), {s['place']}, {s['date']}"
@@ -131,6 +153,9 @@ def main():
     if gone:
         out.append(f'## Our current or pending marks that USATF no longer lists ({len(gone)})')
         out += [f"- {o['surface']} {o['event']} {o['sex']} {o['group']}: {o['mark']} {o['athlete']}, {o['date']} ({o['status']})" for o in gone]
+    if unread:
+        out.append(f'## Lists the site did not return, not checked ({len(unread)})')
+        out += [f'- {a} {b} {c}' for a, b, c in unread]
     print(f'Checked {len(site)} rows on usatfldrrecords.org.\n')
     print('\n'.join(out) if out else 'No differences.')
     sys.exit(1 if out else 0)
