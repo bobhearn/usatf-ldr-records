@@ -53,8 +53,9 @@ def value(mark, ev):
 
 def parse(page, surf, ev, sex):
     rows = []
-    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', page, re.S | re.I):
-        tds = re.findall(r'<td([^>]*)>(.*?)</td>', tr, re.S | re.I)
+    # the pages leave rows and cells unclosed, so split on the opening tags
+    for tr in re.split(r'<tr\b[^>]*>', page, flags=re.I)[1:]:
+        tds = [(m[0], m[1]) for m in re.findall(r'<td\b([^>]*)>(.*?)(?=<td\b|</tr|<tr\b|</table|$)', tr, re.S | re.I)]
         if len(tds) < 6:
             continue
         cell = [html.unescape(re.sub(r'<[^>]+>', '', t)).strip() for _, t in tds]

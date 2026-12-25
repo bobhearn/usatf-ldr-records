@@ -5,4 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/ldr_check.py --dump || true
+      - run: |
+          echo "=== RAW"; curl -4 -s -m 60 --retry 4 -d "Gender=women&EventRequest=100mi" http://usatfldrrecords.org/cgi-bin/listroadrecords.php | tr -d '\r\n' | sed 's/<tr/\n<tr/g' | sed -n '2,10p' | cut -c1-700
+          echo "=== KEY"; curl -4 -s -m 60 --retry 4 http://usatfldrrecords.org/key.html | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 2500; echo
+          python3 scripts/ldr_check.py --dump || true
