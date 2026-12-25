@@ -10,7 +10,7 @@ The site's HTTPS is broken, so this uses plain HTTP.
     python3 scripts/ldr_check.py --dump     # also print each fetched row (DATA {json})
 
 USATF marks women-only records with #; those count only where no better mixed-race record is listed.
-Marks flagged ^ are left out.
+Marks flagged ^ are left out. A mark shaded silver is also a world record.
 """
 import csv, datetime, html, json, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -66,12 +66,13 @@ def parse(page, surf, ev, sex):
         name, age = (m[1].strip(), m[2]) if m else (cell[1], '')
         mark = cell[2]
         pend = '*' in mark
+        wr = 'silver' in tds[2][0].lower()               # shaded silver: also a world record
         sym = ''.join(ch for ch in mark if ch in '^#')   # USATF's marks for bests that are not records (see its key)
         mark = mark.replace('*', '').replace('^', '').replace('#', '').strip()
         d = re.search(r'(\d\d)/(\d\d)/(\d{4})', cell[5])
         rows.append(dict(surface=surf, event=ev, sex='M' if sex == 'men' else 'W', group=group, athlete=name, age=age,
                          mark=mark, value=value(mark, ev), place=cell[4], date=f'{d[3]}-{d[1]}-{d[2]}' if d else '',
-                         pending=pend, sym=sym))
+                         pending=pend, sym=sym, wr=wr))
     return rows
 
 
@@ -127,7 +128,7 @@ def main():
     if ig.exists():
         ignore = {(r['surface'], r['event'], r['sex'], r['group'], r['date'], r['mark']) for r in csv.DictReader(open(ig))}
     key = lambda r: (r['surface'], r['event'], r['sex'], r['group'])
-    new, ratified, pending, gone = [], [], [], []
+    new, ratified, pending, gone, wrs = [], [], [], [], []
     for s in site:
         if (s['surface'], s['event'], s['sex'], s['group'], s['date'], s['mark']) in ignore:
             continue
@@ -138,6 +139,8 @@ def main():
             pending.append((s, hit[0]))
         elif not s['pending'] and all(o['status'] == 'pending' for o in hit):
             ratified.append((s, hit[0]))
+        if hit and s['wr'] and not any(o.get('world_record') == 'Y' for o in hit):
+            wrs.append((s, hit[0]))
     for o in ours:
         if o['status'] not in ('current', 'pending') or 'online lists' in o['note']:
             continue
@@ -156,6 +159,9 @@ def main():
     if new:
         out.append(f'## Records USATF lists that we do not have ({len(new)})')
         out += ['- ' + fmt(s) for s, o in new]
+    if wrs:
+        out.append(f'## Marks USATF now flags as world records ({len(wrs)})')
+        out += ['- ' + fmt(s) for s, o in wrs]
     if gone:
         out.append(f'## Our current or pending marks that USATF no longer lists ({len(gone)})')
         out += [f"- {o['surface']} {o['event']} {o['sex']} {o['group']}: {o['mark']} {o['athlete']}, {o['date']} ({o['status']})" for o in gone]
